@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="289" height="628" style="background:#111">
+<rect x="20.00" y="20.00" width="248.92" height="588.00" fill="#1b3a2b" stroke="#3ddc84" stroke-width="1.6"/>
+<rect x="20.00" y="20.00" width="248.92" height="462.00" fill="none" stroke="#4aa3ff" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="30.00" y="251.00" fill="#4aa3ff" font-size="12" font-family="monospace">ProMicro</text>
+<circle cx="37.78" cy="55.42" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="90.98" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="126.54" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="162.10" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="197.66" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="233.22" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="268.78" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="304.34" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="339.90" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="375.46" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="411.02" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="37.78" cy="446.58" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="55.42" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="90.98" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="126.54" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="162.10" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="197.66" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="233.22" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="268.78" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="304.34" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="339.90" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="375.46" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="411.02" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="251.14" cy="446.58" r="12.60" fill="#c9a227" stroke="#7a6317" stroke-width="1"/>
+<circle cx="91.12" cy="552.00" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="91.12" cy="516.44" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="126.68" cy="552.00" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="126.68" cy="516.44" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="162.24" cy="552.00" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="162.24" cy="516.44" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="197.80" cy="552.00" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="197.80" cy="516.44" r="12.60" fill="#d05a5a" stroke="#7a2f2f" stroke-width="1"/>
+<circle cx="53.46" cy="573.00" r="15.40" fill="#111" stroke="#dddddd" stroke-width="1"/>
+<circle cx="235.46" cy="573.00" r="15.40" fill="#111" stroke="#dddddd" stroke-width="1"/>
+<text x="20.00" y="620.00" fill="#888" font-size="11" font-family="monospace">V0  17.78 x 42.0 mm  2L  mechanical only</text>
+</svg>
