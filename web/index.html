@@ -57,6 +57,22 @@
     .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
     .nav-links a:hover { color: var(--cyan); }
 
+    /* Launch Film Showcase */
+    .film-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+    .film-card video {
+      width: 100%; border-radius: 12px; display: block;
+      background: #04070d; border: 1px solid rgba(56, 189, 248, 0.28);
+      max-height: 620px;
+    }
+    .film-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--muted);
+    }
+    .film-meta code { font-family: var(--mono); color: var(--cyan); }
+
     /* Hero + Interactive 3D Stage */
     .hero-wrap {
       max-width: 1440px; margin: 0 auto; padding: 24px 24px 12px;
@@ -342,10 +358,11 @@
     </div>
     <nav class="nav-links">
       <a href="#stage3d">3D 爆炸拆解</a>
+      <a href="#launch-film">40s 宣传片</a>
       <a href="#rf-design">射频架构</a>
       <a href="#renders">Blender 展示图</a>
       <a href="#pinout">2×4 排针定义</a>
-      <a href="#audit">v1→v2 工程修复</a>
+      <a href="#audit">v1→v2 与 BOM</a>
     </nav>
   </header>
 
@@ -410,8 +427,8 @@
           <div class="kpi-lbl">实测稳定无线调试距离（较原板载天线提升 6–20 dB）</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">≈ ¥14<em>/套</em></div>
-          <div class="kpi-lbl">极限 DIY 硬件成本（2 层载板 + FPC 天线 + 排针，不含模块）</div>
+          <div class="kpi-val">≈ ¥39<em>/套</em></div>
+          <div class="kpi-lbl">完整一发一收整套成本（含两块 nRF52840 开发板 ¥25 + 载板/FPC/排针 ¥14）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">64<em>MHz</em></div>
@@ -420,6 +437,25 @@
         <div class="kpi-card">
           <div class="kpi-val">0<em>DRC</em></div>
           <div class="kpi-lbl">嘉立创可直接生产（87 颗缝合过孔 · 0 非流形 STL 网格）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 40S APPLE KEYNOTE LAUNCH FILM -->
+    <section class="section" id="launch-film">
+      <div class="sec-head">
+        <div class="kicker">Product Launch Film · 1080p 30fps · Blender Cycles + Live Console HUD</div>
+        <h3>40 秒新品发布短片（3D 爆炸拆解 + 动态上位机遥测）</h3>
+        <p>完整呈现 8 层光追 3D 爆炸拆解、左侧射频走廊特写、2.4 GHz 透明透视电磁波、含双开发板 ≈ ¥39 成本对比，以及真实数据跳动的 Wireless DAPLink v2 控制台。</p>
+      </div>
+      <div class="film-card">
+        <video controls playsinline preload="metadata" poster="../renders/03_exploded_view.png">
+          <source src="../renders/nrf52840_daplink_v2_launch_40s.mp4" type="video/mp4" />
+          你的浏览器不支持 HTML5 视频播放，请直接打开 <code>renders/nrf52840_daplink_v2_launch_40s.mp4</code>。
+        </video>
+        <div class="film-meta">
+          <span>含定制电子配乐与磁吸合体音效 · 建议开启声音观看</span>
+          <span>源文件：<code>renders/nrf52840_daplink_v2_launch_40s.mp4</code></span>
         </div>
       </div>
     </section>
@@ -564,18 +600,19 @@
         </div>
 
         <div class="panel">
-          <h4>单套 BOM 成本与快速落地步骤</h4>
+          <h4>整套 BOM 成本（含两块开发板）与快速落地步骤</h4>
           <table>
             <thead>
               <tr><th>物料项</th><th>规格</th><th>参考单价</th></tr>
             </thead>
             <tbody>
-              <tr><td>Plan A 载板 PCB v2.0</td><td>26.4×44 mm · 2L 1.6 mm HASL</td><td>¥8（5片摊）</td></tr>
+              <tr><td>ProMicro nRF52840 开发板 ×2</td><td>PTX 主机端 + PRX 目标端（一发一收）</td><td>¥25.0</td></tr>
+              <tr><td>Plan A 载板 PCB v2.0</td><td>26.4×44 mm · 2L 1.6 mm HASL</td><td>¥8（5片摊，嘉立创可免）</td></tr>
               <tr><td>2.4 GHz FPC 天线</td><td>10×28 mm · ≥2 dBi · RF1.13 焊接</td><td>¥4.0</td></tr>
               <tr><td>2×12 直排针 + 2×4 90° 弯针</td><td>2.54 mm 间距镀金</td><td>¥1.5</td></tr>
               <tr><td>阻容与紧固件</td><td>0402 0Ω + 0603 100nF + M2×10×4</td><td>¥0.5</td></tr>
               <tr><td>3D 打印外壳 v2.0</td><td>PETG/PLA · 0.2 mm 层高 · 免支撑</td><td>自打（约 7.1 cm³）</td></tr>
-              <tr><td><strong>单套小计（不含 ProMicro）</strong></td><td><strong>直接导入 <code>.epro</code> 一键下单</strong></td><td><strong style="color:var(--emerald)">≈ ¥14</strong></td></tr>
+              <tr><td><strong>整套合计（含两块开发板）</strong></td><td><strong>直接导入 <code>Carrier_v2.epro2</code> 一键下单</strong></td><td><strong style="color:var(--emerald)">≈ ¥39</strong></td></tr>
             </tbody>
           </table>
           <p style="font-size:12.5px;color:var(--muted);margin-top:12px">

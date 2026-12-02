@@ -1,44 +1,109 @@
-# nRF52840 无线 DAPLink Plus（Plan A v2.0 完整工程）
+<div align="center">
 
-基于开源项目 **[UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)**（v7.1.1）做的全套落地增强。
+# nRF52840 Wireless DAPLink Plus · Plan A v2.0
 
-**上游固件、协议、上位机全部保持不变**，本仓库提供：**无硬件串口刷写工具 + Plan A v2.0 零 DRC 载板（含已铺铜嘉立创专业版工程）+ 水密 3D 打印外壳 + Blender 渲染图 + 3D 交互爆炸图网页**。
+**含两块 nRF52840 开发板整套仅 `≈ ¥39` · 10–30 m 外置 3 dBi FPC 远距射频 · 0 DRC 载板 + 水密 3D 外壳 + 免驱串口 DFU**
 
-> 参考开源上游仓库：[https://github.com/UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)（Apache 2.0 协议）
+[![在线 3D 交互爆炸图官网](https://img.shields.io/badge/🚀_在线体验-3D_交互爆炸图官网-0ea5e9?style=for-the-badge)](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/)
+[![观看 40s 新品宣传片](https://img.shields.io/badge/🎬_1080p_有声-40s_新品发布宣传片-10b981?style=for-the-badge)](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film)
+[![整套 DIY 成本](https://img.shields.io/badge/整套含双开发板-≈_¥39_/_套-f59e0b?style=for-the-badge)](#工程核查与完整-bom-成本含两块开发板)
+[![0 DRC 嘉立创免费打样](https://img.shields.io/badge/嘉立创_2层载板-0_DRC_可免费打样-8b5cf6?style=for-the-badge)](#1-hardwarecarrier-v2--plan-a-载板-v20已通过-0-drc--网表校验)
+
+基于开源项目 **[UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)**（v7.1.1，Apache 2.0 协议）打造的完整硬件与落地增强包。
+**上游固件、无线协议与上位机完全兼容**，本仓库额外提供：**免 JLink 串口 DFU 刷写工具 + Plan A v2.0 零 DRC 射频载板（含已铺铜嘉立创专业版工程）+ 水密免支撑 3D 打印外壳 + Blender Cycles 渲染与 40s 宣传短片 + 在线 3D 交互爆炸图网页**。
+
+</div>
 
 ---
 
-## 产品外观与内部结构展示（Plan A v2.0）
+## 🎬 3D 爆炸拆解与 40s 新品发布短片预览
 
-| 整机外观（USB-C 端） | 开盖内部堆叠结构 |
+<div align="center">
+  <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film" title="点击前往在线页面播放 1080p 完整有声宣传片">
+    <img src="renders/preview_exploded_3d.gif" alt="Plan A v2.0 8 层 3D 爆炸拆解、2.4 GHz 透明透视电磁波与磁吸合体预览" width="100%" />
+  </a>
+  <p>
+    <sub>
+      ▲ 8 层光追 3D 爆炸拆解 · 左侧射频走廊特写 · 透明 X-Ray 2.4 GHz 电磁波与磁吸回弹合体 ·
+      <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/"><b>在线拖动 3D 交互爆炸图 ↗</b></a> ｜
+      <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film"><b>在线观看 40s 1080p 有声完整版 ↗</b></a> ｜
+      <a href="https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/download/v2.0/nrf52840_daplink_v2_launch_40s.mp4"><b>直接下载 MP4（26 MB）</b></a>
+    </sub>
+  </p>
+</div>
+
+---
+
+## 📊 核心指标 · 2.4 GHz 射频解放架构 · 2×4 `LEFT_HS` 排针定义
+
+> 与 [`web/index.html`](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/) 交互展示页同步：直击 ProMicro 裸板天线紧贴 USB-C 金属壳掉 40 dB 的痛点，通过左走廊超短飞线 + 1.0 mm 减薄窗外置 3 dBi FPC 天线将稳定通信距离拉升至 **10–30 m**。
+
+![核心 KPI 指标、2.4 GHz 射频实测对比、四步改造链路与 2x4 LEFT_HS 排针定义](renders/web_card_kpi_rf.png)
+
+---
+
+## 🎨 产品外观与内部结构实景图（Blender 5.3 Cycles 光追）
+
+基于 1:1 真实工程文件（`Carrier_v2.epro2` + 水密 STL v2.0 + ProMicro nRF52840）渲染：
+
+| 01 · 整机外观展示（USB-C 端） | 02 · 开盖内部堆叠结构展示 |
 | :---: | :---: |
 | ![外观展示](renders/01_exterior_hero.png) | ![内部结构](renders/02_interior_open.png) |
+| **30.4 × 48.2 × 14.6 mm** 对称极简外壳 · 沉头 M2 螺钉 · 青色 LED 导光窗 | 顶盖压板套筒 · ProMicro · 左走廊 RF 飞线 · 0-DRC 绿油载板 · 2×4 弯针 |
 
-| 8 层全栈爆炸分解图 | 2×4 SWD/UART 端与半透视结构 |
+| 03 · 8 层全栈硬件爆炸分解图 | 04 · 2×4 SWD/UART 端与半透视结构 |
 | :---: | :---: |
 | ![爆炸图](renders/03_exploded_view.png) | ![半透视结构](renders/04_swd_rear_translucent.png) |
+| 底壳 · 载板 v2 · 2×4 弯针 · 2×12 排针 · FPC 天线 · 模块 · 顶盖 · 螺钉 | 透视直观看见贴于左侧 **1.0 mm 减薄壁**的 3 dBi FPC 天线与镀金弯针 |
 
-> **交互式 3D 爆炸图网页**：下载仓库后直接双击打开 [`web/index.html`](web/index.html)（支持离线零跨域运行，内置 1:1 Blender GLB 模型、0%–100% 爆炸拆解滑块、实时外壳透视 X-Ray、8 层部件详解与交互式 `LEFT_HS` 引脚图）。
+> **在线交互体验**：点击进入 **[3D 交互爆炸图官网（GitHub Pages）](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/)**，或下载仓库后直接双击打开本地 [`web/index.html`](web/index.html)（支持零跨域完全离线运行，支持 0%–100% 爆炸拆解滑块、实时外壳透视 X-Ray、8 层部件高亮与交互式引脚查看）。
+
+---
+
+## 📡 实时无线遥测与免驱上位机控制台（动态演示）
+
+配套上游免安装上位机 `WirelessDAP_Tool.exe`（源自 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)），Windows 10/11 免装驱动即插即用，实时监测 **RSSI 信号强度**、**Air RTT 空口往返延迟**、**2.4 GHz AFH 自动跳频避让 Wi-Fi** 以及 **480 KB 无线烧录 0.00% 重传**：
+
+<div align="center">
+  <img src="renders/preview_console_live.gif" alt="Wireless DAPLink v2 上位机实时无线遥测与 2.4 GHz 扫频动效演示" width="100%" />
+  <p><sub>▲ 上位机实时遥测动效（RSSI -38 dBm · Air RTT ~483 us · 26,262 帧 0.00% 重传 · 2.4 GHz AFH 锁定 CH80 · 96.85 KB/s）</sub></p>
+</div>
+
+<details>
+<summary><b>点击展开：上游 <code>WirelessDAP_Tool.exe</code> 实机运行截图</b></summary>
+<br />
+
+![Wireless DAPLink v2 上位机配置与遥测控制台实机截图](hardware/references/upstream_tool_gui.jpg)
+
+</details>
+
+---
+
+## 🛠️ 工程核查与完整 BOM 成本（含两块开发板）
+
+> **透明算账**：一套完整的无线 DAPLink 需要 **一发（PTX）一收（PRX）两块 ProMicro nRF52840 开发板（共约 ¥25）**，加上 Plan A 载板 PCB（嘉立创 5 片摊约 ¥8，符合每月免费打样规则更可 ¥0）、外置 FPC 天线（¥4）、排针与阻容紧固件（¥2）以及自打免支撑 3D 外壳，**整套到手总成本仅 `≈ ¥39`**（相对市售 `¥150–¥300+` 无线调试器直接立省 75% 以上）。
+
+![v1 到 v2.0 工程核查缺陷修复清单与含两块开发板整套 ¥39 BOM 成本表](renders/web_card_audit_bom.png)
 
 ---
 
 ## 为什么会有这个仓库
 
-买到的 nRF52840 开发板（**ProMicro NRF52840 / TEENSY ROBOT / SuperMini**）和上游假设的板子不一样：
+买到的低价 nRF52840 开发板（**ProMicro NRF52840 / TEENSY ROBOT / SuperMini**）与上游默认板卡存在三处差异：
 
 | 差异 | 后果 | 本仓库解决方案 |
 |---|---|---|
-| Bootloader 是精简版，**没有 UF2 大容量存储** | 上游「双击 RST 拖 UF2」不可用 | `dfu-serial/` 纯串口 1200 bps DFU 一键刷写 |
-| 板子上**没有 RST 按键** | 手动进 Bootloader 困难 | 脚本自动 1200 bps 触发进入 DFU |
+| Bootloader 为精简版，**没有 UF2 大容量存储** | 上游「双击 RST 拖 UF2」不可用 | `dfu-serial/` 纯串口 1200 bps DFU 一键刷写 |
+| 板子上**没有 RST 按键** | 手动进 Bootloader 困难 | 脚本自动 1200 bps 串口触摸触发进 DFU |
 | 板载天线被 USB-C 金属壳压住 | 1 米实测仅 `-80 dBm`（掉 40 dB） | Plan A v2.0 射频载板 + 外置 2.4 GHz FPC 天线 + 1.0 mm 减薄外壳（`10~30 m`） |
 
 ---
 
-## 四大模块说明
+## 四大模块快速索引
 
 ### 1. `hardware/carrier-v2/` — Plan A 载板 v2.0（已通过 0 DRC & 网表校验）
 
-专为 ProMicro nRF52840 设计的 2 层射频转接载板（**`26.40 × 44.00 mm`，1.6 mm FR4，1 oz 喷锡绿油**），单套 BOM 约 **¥14**（不含模块）：
+专为 ProMicro nRF52840 设计的 2 层射频转接载板（**`26.40 × 44.00 mm`，1.6 mm FR4，1 oz 喷锡绿油**，完全满足嘉立创每月免费打样条件；**含两块开发板整套 BOM 约 ¥39**，其中改装载板与配件仅约 ¥14）：
 
 - **直接用嘉立创 EDA 打开（已铺铜成品工程）**：[`hardware/carrier-v2/Carrier_v2.epro2`](hardware/carrier-v2/Carrier_v2.epro2)（嘉立创 EDA 专业版 V3 直接打开可一键下单）
 - **兼容 V2/V3 的工程归档**：[`hardware/carrier-v2/nrf52840_daplink_carrier_v2.epro`](hardware/carrier-v2/nrf52840_daplink_carrier_v2.epro)（打开后按 `Shift+B` 刷新覆铜）
@@ -50,16 +115,12 @@
   - 顶/底层完整 `GND` 铺铜 + **87 颗 `GND` 缝合过孔** + 四角 `M2.2` 安装孔（全项 `0 DRC`、最小线距 `0.550 mm`、最小孔边距 `1.826 mm`）
   - 2×4 **90° 弯针** SWD+UART 调试口，与上游 `PIN_MODE=LEFT_HS` 100% 一致：
 
-| 排针位置 | 信号 | ProMicro 引脚 |
-|---|---|---|
-| 上排左 1 (`Pin 1`) | `GND` | `GND` |
-| 上排左 2 (`Pin 2`) | `SWCLK` | `P0.17` |
-| 上排左 3 (`Pin 3`) | `SWDIO` | `P0.20` |
-| 上排左 4 (`Pin 4`) | `NRST` | `P1.00` |
-| 下排左 1 (`Pin 5`) | `TX` | `P0.22` |
-| 下排左 2 (`Pin 6`) | `RX` | `P0.24` |
-| 下排左 3 (`Pin 7`) | `3V3` | `VCC` |
-| 下排左 4 (`Pin 8`) | `GND` | `GND` |
+| 排针位置 | 信号 | ProMicro 引脚 | 排针位置 | 信号 | ProMicro 引脚 |
+|---|---|---|---|---|---|
+| 上排左 1 (`Pin 1`) | `GND` | `GND` | 下排左 1 (`Pin 5`) | `TX` | `P0.22` |
+| 上排左 2 (`Pin 2`) | `SWCLK` | `P0.17` | 下排左 2 (`Pin 6`) | `RX` | `P0.24` |
+| 上排左 3 (`Pin 3`) | `SWDIO` | `P0.20` | 下排左 3 (`Pin 7`) | `3V3` | `VCC` |
+| 上排左 4 (`Pin 4`) | `NRST` | `P1.00` | 下排左 4 (`Pin 8`) | `GND` | `GND` |
 
 #### 上游参考接线原理图（`LEFT_HS` 默认引脚分配，源自 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)）
 
@@ -89,16 +150,12 @@ flash.bat 你的固件.uf2
 
 原理：1200 bps 触摸让应用跳进 Bootloader → Nordic HCI-over-SLIP 串口 DFU → 写入应用区 `0x26000`。纯 `pyserial` 实现，详见 [`dfu-serial/README.md`](dfu-serial/README.md)。
 
-#### 上游配套上位机演示（`WirelessDAP_Tool.exe`，源自 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)）
+### 4. `web/` & `renders/` — 3D 交互爆炸图官网、40s 宣传短片与 Cycles 渲染图
 
-刷入上游固件后，可直接使用上游免安装控制台查看实时 **RSSI 信号强度**、空口往返延迟（Air RTT）、信道扫频、配置 `PIN_MODE=LEFT_HS` / `RF_PHY` / 发射功率以及一键进 Bootloader（非常适合用来对比 Plan A 改天线前后的 RSSI 提升）：
-
-![Wireless DAPLink v2 上位机配置与遥测控制台](hardware/references/upstream_tool_gui.jpg)
-
-### 4. `web/` & `renders/` — 3D 交互爆炸图网页与 Cycles 渲染图
-
-- [`web/index.html`](web/index.html)：纯本地离线可打开的 Three.js 3D 产品展示页（内置 1:1 真实 CAD 爆炸动画与部件讲解）
-- [`renders/`](renders/)：Blender 5.3 Cycles 光追生成的 4 组高分辨率外观/内部/爆炸/透视展示图
+- **在线官网**：[https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/)
+- **本地离线版**：[`web/index.html`](web/index.html)（内置 1:1 Blender GLB 爆炸动画、40s 宣传片播放器、射频与引脚可视化交互）
+- **40s 1080p 宣传片**：[`renders/nrf52840_daplink_v2_launch_40s.mp4`](renders/nrf52840_daplink_v2_launch_40s.mp4)（亦挂载于 [Release v2.0](https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/tag/v2.0)）
+- **Cycles 渲染与可视化卡片**：[`renders/`](renders/)
 
 ---
 
