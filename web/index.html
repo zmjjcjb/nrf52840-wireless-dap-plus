@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nRF52840 无线 DAPLink · Plan A v2.0 3D 交互爆炸图与产品介绍</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-elev: #0e1522;
+      --card: rgba(15, 23, 38, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.45);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+      --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(52, 211, 153, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 28px;
+      background: rgba(7, 11, 18, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.4px; }
+    .brand span { font-size: 11px; font-family: var(--mono); color: var(--cyan); background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.3); }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* Hero + Interactive 3D Stage */
+    .hero-wrap {
+      max-width: 1440px; margin: 0 auto; padding: 24px 24px 12px;
+    }
+    .hero-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px;
+    }
+    .hero-title { max-width: 720px; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 12px; color: var(--emerald);
+      text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 6px;
+    }
+    .hero-title h2 {
+      font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.18;
+      background: linear-gradient(110deg, #f8fafc 20%, #7dd3fc 65%, #34d399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-title p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn, .tool-btn {
+      background: rgba(15, 23, 38, 0.85); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: all .2s; font-family: var(--sans);
+    }
+    .preset-btn:hover, .tool-btn:hover { border-color: var(--border-hi); color: #fff; transform: translateY(-1px); }
+    .preset-btn.active, .tool-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan); color: #e0f2fe;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    /* 3D Workspace Grid */
+    .stage-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 1040px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .viewport-shell {
+      position: relative; height: 640px; min-height: 460px;
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(30, 58, 95, 0.42), rgba(7, 11, 18, 0.96) 72%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    #viewport3d { width: 100%; height: 100%; cursor: grab; }
+    #viewport3d:active { cursor: grabbing; }
+
+    .loading-overlay {
+      position: absolute; inset: 0; z-index: 30;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: rgba(7, 11, 18, 0.92); transition: opacity .45s, visibility .45s;
+      font-family: var(--mono); font-size: 13px; color: var(--cyan);
+    }
+    .loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid rgba(56,189,248,0.2); border-top-color: var(--cyan);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Floating 3D Hotspots */
+    #hotspotLayer { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    .hotspot-dot {
+      position: absolute; top: 0; left: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px 3px 4px; border-radius: 999px;
+      background: rgba(7, 11, 18, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #f1f5f9; font-size: 11px; font-weight: 600; cursor: pointer;
+      transition: opacity .2s, background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .hotspot-dot:hover, .hotspot-dot.selected {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      z-index: 20;
+    }
+    .hs-num {
+      width: 18px; height: 18px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--cyan); color: #04101c;
+      font-family: var(--mono); font-size: 10px; font-weight: 800;
+    }
+
+    /* Bottom Explode Control HUD inside viewport */
+    .hud-bottom {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 16;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      padding: 12px 16px; border-radius: 14px;
+      background: rgba(9, 14, 24, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+    }
+    .slider-group { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 12px; }
+    .slider-group label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .slider-group input[type=range] {
+      flex: 1; accent-color: var(--cyan); height: 5px; cursor: pointer;
+    }
+    .pct-pill {
+      font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--cyan);
+      min-width: 44px; text-align: right;
+    }
+    .hud-hint {
+      position: absolute; top: 14px; left: 16px; z-index: 15;
+      font-size: 11.5px; font-family: var(--mono); color: var(--muted);
+      background: rgba(7, 11, 18, 0.72); padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); pointer-events: none;
+    }
+
+    /* Floating Part Inspector inside Viewport */
+    .part-inspector {
+      position: absolute; top: 50px; left: 16px; z-index: 18; width: 320px; max-width: calc(100% - 32px);
+      padding: 16px; border-radius: 14px;
+      background: rgba(10, 16, 28, 0.90); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hi);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: opacity .25s, transform .25s;
+    }
+    .part-inspector.empty { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+    .insp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .insp-badge { font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 6px; border: 1px solid; }
+    .insp-close { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; }
+    .insp-close:hover { color: #fff; }
+    .part-inspector h4 { font-size: 15px; margin-bottom: 6px; color: #f8fafc; }
+    .part-inspector p { font-size: 12.5px; color: #cbd5e1; margin-bottom: 10px; }
+    .insp-specs { list-style: none; display: grid; gap: 4px; }
+    .insp-specs li {
+      font-size: 11.5px; font-family: var(--mono); color: var(--cyan);
+      background: rgba(56,189,248,0.08); padding: 4px 8px; border-radius: 6px;
+    }
+
+    /* Right Layer Panel */
+    .side-panel {
+      display: flex; flex-direction: column; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; height: 640px;
+    }
+    .side-title { display: flex; align-items: center; justify-content: space-between; }
+    .side-title h3 { font-size: 14px; font-weight: 700; }
+    .side-title span { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+    .layer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 2px; }
+    .layer-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 11px; border-radius: 11px;
+      background: rgba(15, 23, 38, 0.72); border: 1px solid var(--border);
+      cursor: pointer; transition: all .18s;
+    }
+    .layer-item:hover { border-color: rgba(148,163,184,0.4); background: rgba(24, 36, 58, 0.8); }
+    .layer-item.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.14); }
+    .layer-item.hidden-part { opacity: 0.45; }
+    .layer-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .layer-meta { flex: 1; min-width: 0; }
+    .layer-title { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .layer-tag { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .eye-btn {
+      background: rgba(148,163,184,0.1); border: 1px solid transparent;
+      border-radius: 7px; width: 28px; height: 28px; cursor: pointer; font-size: 13px; color: var(--text);
+    }
+    .eye-btn:hover { border-color: var(--border-hi); }
+    .eye-btn.muted { opacity: 0.35; }
+    .side-foot {
+      font-size: 11.5px; color: var(--muted); padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section { max-width: 1440px; margin: 0 auto; padding: 48px 24px 12px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head .kicker { font-family: var(--mono); font-size: 12px; color: var(--cyan); letter-spacing: 1.2px; text-transform: uppercase; }
+    .sec-head h3 { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .sec-head p { color: var(--muted); font-size: 14px; margin-top: 6px; max-width: 780px; }
+
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+    }
+    .kpi-val { font-size: 28px; font-weight: 800; font-family: var(--mono); color: #f8fafc; }
+    .kpi-val em { font-style: normal; color: var(--cyan); font-size: 16px; margin-left: 4px; }
+    .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* RF Analysis Card */
+    .two-col { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18px; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+    }
+    .panel h4 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+
+    .bar-row { margin-bottom: 16px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .bar-meta code { font-family: var(--mono); color: var(--cyan); }
+    .bar-track { height: 12px; border-radius: 999px; background: rgba(148,163,184,0.14); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .rf-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+    @media (max-width: 700px) { .rf-chain { grid-template-columns: repeat(2, 1fr); } }
+    .rf-step {
+      background: rgba(10, 16, 28, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .rf-step .st-num { font-family: var(--mono); font-size: 11px; color: var(--orange); font-weight: 700; }
+    .rf-step strong { display: block; font-size: 13px; margin: 4px 0; }
+    .rf-step span { font-size: 12px; color: var(--muted); }
+
+    /* Interactive 2x4 Pinout Explorer */
+    .pinout-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      background: #0a1410; border: 2px solid #22543d; border-radius: 14px; padding: 16px;
+    }
+    .pin-cell {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 12px 6px; border-radius: 10px;
+      background: rgba(15, 23, 38, 0.75); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; transition: all .18s;
+    }
+    .pin-cell:hover, .pin-cell.active { border-color: var(--cyan); background: rgba(56,189,248,0.14); transform: translateY(-2px); }
+    .pin-idx { font-size: 10px; font-family: var(--mono); color: var(--muted); }
+    .pin-pad { width: 22px; height: 22px; border-radius: 50%; border: 4px solid; background: #090d14; }
+    .pin-pad.sq { border-radius: 4px; }
+    .pin-sig { font-size: 13px; font-weight: 800; font-family: var(--mono); }
+    .pin-gpio { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .pinout-detail {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(15, 23, 38, 0.85); border: 1px solid var(--border-hi);
+    }
+    .pd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .pd-chip { font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 6px; border: 1px solid; }
+    .pd-gpio { font-size: 12px; color: var(--muted); }
+    .pd-gpio code { font-family: var(--mono); color: var(--emerald); }
+    .pinout-detail p { font-size: 13px; color: #cbd5e1; }
+
+    /* Cycles Render Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: transform .22s, border-color .22s; cursor: zoom-in;
+    }
+    .shot-card:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+    .shot-card img { width: 100%; height: 290px; object-fit: cover; display: block; background: #0c121e; }
+    .shot-cap { padding: 14px 16px; }
+    .shot-cap strong { font-size: 14px; display: block; margin-bottom: 4px; }
+    .shot-cap span { font-size: 12.5px; color: var(--muted); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 11.5px; color: var(--cyan); text-transform: uppercase; }
+    .badge-ok { color: var(--emerald); font-family: var(--mono); font-weight: 700; }
+    .badge-err { color: var(--rose); font-family: var(--mono); font-weight: 700; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 24px;
+      background: rgba(4, 8, 14, 0.92); backdrop-filter: blur(8px); cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 14px; border: 1px solid var(--border-hi); box-shadow: 0 24px 80px #000; }
+
+    footer {
+      max-width: 1440px; margin: 48px auto 0; padding: 24px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>nRF52840 Wireless DAPLink</h1>
+      <span>PLAN A · v2.0</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#stage3d">3D 爆炸拆解</a>
+      <a href="#rf-design">射频架构</a>
+      <a href="#renders">Blender 展示图</a>
+      <a href="#pinout">2×4 排针定义</a>
+      <a href="#audit">v1→v2 工程修复</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO & 3D EXPLODED VIEW STAGE -->
+    <section class="hero-wrap" id="stage3d">
+      <div class="hero-head">
+        <div class="hero-title">
+          <div class="eyebrow">Interactive 3D CAD Exploded View · Real Blender GLB</div>
+          <h2>低成本远距无线 DAPLink 调试器</h2>
+          <p>ProMicro nRF52840 + 0-DRC 射频载板 v2.0 + 外置 2.4 GHz FPC 天线 + 减薄侧壁水密外壳。拖动下方滑块或点击视角按钮实时拆解内部 8 层结构。</p>
+        </div>
+        <div class="preset-bar">
+          <button class="preset-btn" data-preset="hero">完整外观</button>
+          <button class="preset-btn active" data-preset="exploded">爆炸分解</button>
+          <button class="preset-btn" data-preset="xray">透明透视</button>
+          <button class="preset-btn" data-preset="rf">射频天线特写</button>
+          <button class="preset-btn" data-preset="swd">SWD 排针</button>
+          <button class="preset-btn" data-preset="pcb">俯视载板</button>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="viewport-shell">
+          <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <span>正在加载高精度 Blender 3D 装配模型...</span>
+          </div>
+          <div class="hud-hint">左键旋转 · 滚轮缩放 · 右键平移 · 点击编号查看部件详解</div>
+          <div id="viewport3d"></div>
+          <div id="hotspotLayer"></div>
+          <div id="partInspector" class="part-inspector empty"></div>
+
+          <div class="hud-bottom">
+            <div class="slider-group">
+              <label for="explodeSlider">爆炸拆解进度</label>
+              <input type="range" id="explodeSlider" min="0" max="100" value="82" />
+              <span class="pct-pill" id="explodePct">82%</span>
+            </div>
+            <button class="tool-btn" id="btnAuto">▶ 自动循环爆炸</button>
+            <button class="tool-btn" id="btnXray">✦ 外壳透视</button>
+            <button class="tool-btn active" id="btnHotspots">● 标注点</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="side-title">
+            <h3>装配层级结构 (8 Layers)</h3>
+            <span>点击定位 / 👁 显隐</span>
+          </div>
+          <div class="layer-list" id="layerList"></div>
+          <div class="side-foot">
+            CAD 几何严格 1:1 对应 <code>hardware/carrier-v2/Carrier_v2.epro2</code> 与 <code>enclosure/dap_case_v2_*.stl</code>（30.4 × 48.2 × 14.6 mm）。
+          </div>
+        </aside>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">10–30<em>m</em></div>
+          <div class="kpi-lbl">实测稳定无线调试距离（较原板载天线提升 6–20 dB）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">≈ ¥14<em>/套</em></div>
+          <div class="kpi-lbl">极限 DIY 硬件成本（2 层载板 + FPC 天线 + 排针，不含模块）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">64<em>MHz</em></div>
+          <div class="kpi-lbl">Nordic nRF52840 Cortex-M4F · +8 dBm TX · -95 dBm 灵敏度</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0<em>DRC</em></div>
+          <div class="kpi-lbl">嘉立创可直接生产（87 颗缝合过孔 · 0 非流形 STL 网格）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RF ARCHITECTURE -->
+    <section class="section" id="rf-design">
+      <div class="sec-head">
+        <div class="kicker">RF Engineering · Plan A Breakthrough</div>
+        <h3>为什么原生模块只有 3 米？A 方案如何把天线解放出来</h3>
+        <p>nRF52840 芯片本身具备 103 dB 链路预算（+8 dBm 发射 / -95 dBm 1M 灵敏度），原板实测 1 m 仅 -80 dBm 是因为板载天线紧贴接地 USB-C 金属外壳，被吃掉了约 40 dB 辐射效率。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h4>2.4 GHz 射频链路实测与预期对比</h4>
+          <div class="bar-row">
+            <div class="bar-meta"><span>方案 C：原装模块未改装（被 USB-C 金属壳屏蔽）</span><code>3–5 m · -80 dBm @1m</code></div>
+            <div class="bar-track"><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,#f43f5e,#fb7185)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>方案 B：载板板边印刷 IFA 天线（受限于 8pin 排针空间）</span><code>8–15 m · 约 ¥10</code></div>
+            <div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span><strong>方案 A（本工程）：切断原天线 + 左走廊匹配 + 侧壁 FPC</strong></span><code>10–30 m · +6~20 dB</code></div>
+            <div class="bar-track"><div class="bar-fill" style="width:94%;background:linear-gradient(90deg,#0ea5e9,#34d399)"></div></div>
+          </div>
+
+          <div class="rf-chain">
+            <div class="rf-step">
+              <div class="st-num">STEP 01</div>
+              <strong>切断原板载天线</strong>
+              <span>刀尖垂直划断馈点到板载天线铜箔，保留芯片侧匹配网络。</span>
+            </div>
+            <div class="rf-step">
+              <div class="st-num">STEP 02</div>
+              <strong>≤ 6 mm 超短飞线</strong>
+              <span>0.2 mm 漆包线从模块馈点直连载板左走廊 <code>RF1</code> 焊盘。</span>
+            </div>
+            <div class="rf-step">
+              <div class="st-num">STEP 03</div>
+              <strong>0402 π 匹配 &amp; 同轴</strong>
+              <span>预留 <code>L1/C1</code> 匹配焊盘，同轴芯线/屏蔽网直焊 <code>ANT1</code> 双焊盘。</span>
+            </div>
+            <div class="rf-step">
+              <div class="st-num">STEP 04</div>
+              <strong>1.0 mm 减薄天线窗</strong>
+              <span>3 dBi FPC 天线贴于左侧 1.0 mm 减薄内壁，远离地平面耦合。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="pinout">
+          <h4>2×4 调试排针定义（固件默认 <code>PIN_MODE=LEFT_HS</code>）</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px">两头放 GND 包地抗干扰，中间走 SWD + UART；鼠标悬停或点击任意引脚查看详细定义：</p>
+          <div class="pinout-grid" id="pinoutGrid"></div>
+          <div class="pinout-detail" id="pinoutDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLENDER CYCLES RENDERS -->
+    <section class="section" id="renders">
+      <div class="sec-head">
+        <div class="kicker">Blender 5.3 Cycles RTX Studio Renders</div>
+        <h3>外壳与内部结构实景展示图（点击放大）</h3>
+        <p>基于 1:1 真实工程文件（Carrier PCB v2.0 + 水密 STL v2.0 + ProMicro nRF52840）使用 Blender Cycles 光追渲染。</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot-card" data-full="../renders/01_exterior_hero.png">
+          <img src="../renders/01_exterior_hero.png" alt="外壳外观展示图" />
+          <figcaption class="shot-cap">
+            <strong>01 · 整机外观展示（USB-C 端）</strong>
+            <span>30.4 × 48.2 × 14.6 mm 对称极简外壳、沉头 M2 不锈钢螺钉、跑道型 USB-C 端口与青色 LED 导光窗。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card" data-full="../renders/02_interior_open.png">
+          <img src="../renders/02_interior_open.png" alt="开盖内部结构展示图" />
+          <figcaption class="shot-cap">
+            <strong>02 · 开盖内部堆叠结构展示</strong>
+            <span>清晰可见顶盖压板套筒、ProMicro nRF52840、左走廊 RF 飞线、0-DRC 绿油载板与 2×4 弯针排针。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card" data-full="../renders/03_exploded_view.png">
+          <img src="../renders/03_exploded_view.png" alt="全套 8 层爆炸图" />
+          <figcaption class="shot-cap">
+            <strong>03 · 全套 8 层硬件爆炸分解图</strong>
+            <span>底壳、载板 v2、2×4 弯针、2×12 叠层排针、2.4GHz FPC 天线、ProMicro、顶盖与 M2 螺钉全栈展示。</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card" data-full="../renders/04_swd_rear_translucent.png">
+          <img src="../renders/04_swd_rear_translucent.png" alt="SWD 排针端与半透视外壳" />
+          <figcaption class="shot-cap">
+            <strong>04 · 2×4 SWD/UART 端与半透视结构</strong>
+            <span>透视视角直观看见紧贴左侧 1.0 mm 减薄壁的 2.4 GHz 3 dBi FPC 天线，以及伸出 5.5 mm 的镀金弯针。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ENGINEERING AUDIT v1 -> v2 + BOM -->
+    <section class="section" id="audit">
+      <div class="sec-head">
+        <div class="kicker">Hardware Engineering Audit &amp; BOM</div>
+        <h3>v1 工程核查发现的问题 → v2.0 全面修复清单</h3>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h4>原理图 / PCB / 3D 外壳核心修复对比</h4>
+          <table>
+            <thead>
+              <tr><th>审查维度</th><th>原 v1 状态</th><th>修复后 v2.0</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>原理图完整性</td>
+                <td><span class="badge-err">344B 纯文本空壳</span></td>
+                <td><span class="badge-ok">完整符号/网络/封装 + EasyEDA Pro (.epro)</span></td>
+              </tr>
+              <tr>
+                <td>走线与安装孔干涉</td>
+                <td><span class="badge-err">NRST/RX 被钻孔钻断</span></td>
+                <td><span class="badge-ok">最小孔距 1.826 mm · 0 违规</span></td>
+              </tr>
+              <tr>
+                <td>过孔与焊盘钻孔</td>
+                <td><span class="badge-err">J2_1 钻孔直接重叠</span></td>
+                <td><span class="badge-ok">87 颗过孔最小孔边距 0.873 mm</span></td>
+              </tr>
+              <tr>
+                <td>射频 ANT 焊盘</td>
+                <td><span class="badge-err">距边 0.1mm · 无屏蔽地</span></td>
+                <td><span class="badge-ok">独立左走廊 + L1/C1 匹配 + 同轴双焊盘</span></td>
+              </tr>
+              <tr>
+                <td>3D 外壳网格与配合</td>
+                <td><span class="badge-err">288 非流形边 · 螺柱撞穿PCB</span></td>
+                <td><span class="badge-ok">0 非流形水密 · USB-C 精准对中 · 零干涉</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h4>单套 BOM 成本与快速落地步骤</h4>
+          <table>
+            <thead>
+              <tr><th>物料项</th><th>规格</th><th>参考单价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Plan A 载板 PCB v2.0</td><td>26.4×44 mm · 2L 1.6 mm HASL</td><td>¥8（5片摊）</td></tr>
+              <tr><td>2.4 GHz FPC 天线</td><td>10×28 mm · ≥2 dBi · RF1.13 焊接</td><td>¥4.0</td></tr>
+              <tr><td>2×12 直排针 + 2×4 90° 弯针</td><td>2.54 mm 间距镀金</td><td>¥1.5</td></tr>
+              <tr><td>阻容与紧固件</td><td>0402 0Ω + 0603 100nF + M2×10×4</td><td>¥0.5</td></tr>
+              <tr><td>3D 打印外壳 v2.0</td><td>PETG/PLA · 0.2 mm 层高 · 免支撑</td><td>自打（约 7.1 cm³）</td></tr>
+              <tr><td><strong>单套小计（不含 ProMicro）</strong></td><td><strong>直接导入 <code>.epro</code> 一键下单</strong></td><td><strong style="color:var(--emerald)">≈ ¥14</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:12px">
+            <strong>刷写与组装顺序：</strong> ① 运行 <code>dfu-serial/flash.bat</code> 经 1200bps 串口 DFU 刷入无线 DAPLink 固件 → ② 焊接载板元件与排针 → ③ 切断模块原天线并飞线至 <code>RF1</code>，贴装 FPC 天线 → ④ 装入水密外壳并拧紧 4 颗 M2×10 螺钉。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="大图预览" />
+  </div>
+
+  <footer>
+    <span>nRF52840 Wireless DAPLink · Plan A v2.0 工程交付包</span>
+    <span>嘉立创 EDA 专业版工程：<code>hardware/carrier-v2/Carrier_v2.epro2</code> · 水密 STL：<code>enclosure/dap_case_v2_*.stl</code></span>
+  </footer>
+
+  <!-- Offline zero-CORS base64 GLB + bundled Three.js interactive engine -->
+  <script src="./models/daplink_v2_b64.js"></script>
+  <script src="./app.bundle.js"></script>
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.shot-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        lbImg.src = card.dataset.full;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
