@@ -5,7 +5,7 @@
 **含两块 nRF52840 开发板整套仅 `≈ ¥39` · 10–30 m 外置 3 dBi FPC 远距射频 · 0 DRC 载板 + 水密 3D 外壳 + 免驱串口 DFU**
 
 [![在线 3D 交互爆炸图官网](https://img.shields.io/badge/🚀_在线体验-3D_交互爆炸图官网-0ea5e9?style=for-the-badge)](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/)
-[![观看 40s 新品宣传片](https://img.shields.io/badge/🎬_1080p_有声-40s_新品发布宣传片-10b981?style=for-the-badge)](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film)
+[![Bilibili 观看 40s 宣传片](https://img.shields.io/badge/Bilibili-观看_40s_1080p_宣传片-fb7299?style=for-the-badge&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1UZkvzBE6B/)
 [![整套 DIY 成本](https://img.shields.io/badge/整套含双开发板-≈_¥39_/_套-f59e0b?style=for-the-badge)](#工程核查与完整-bom-成本含两块开发板)
 [![0 DRC 嘉立创免费打样](https://img.shields.io/badge/嘉立创_2层载板-0_DRC_可免费打样-8b5cf6?style=for-the-badge)](#1-hardwarecarrier-v2--plan-a-载板-v20已通过-0-drc--网表校验)
 
@@ -19,15 +19,15 @@
 ## 🎬 3D 爆炸拆解与 40s 新品发布短片预览
 
 <div align="center">
-  <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film" title="点击前往在线页面播放 1080p 完整有声宣传片">
+  <a href="https://www.bilibili.com/video/BV1UZkvzBE6B/" title="点击前往 Bilibili 观看 1080p 有声完整宣传片 (BV1UZkvzBE6B)">
     <img src="renders/preview_exploded_3d.gif" alt="Plan A v2.0 8 层 3D 爆炸拆解、2.4 GHz 透明透视电磁波与磁吸合体预览" width="100%" />
   </a>
   <p>
     <sub>
-      ▲ 8 层光追 3D 爆炸拆解 · 左侧射频走廊特写 · 透明 X-Ray 2.4 GHz 电磁波与磁吸回弹合体 ·
-      <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/"><b>在线拖动 3D 交互爆炸图 ↗</b></a> ｜
-      <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/#launch-film"><b>在线观看 40s 1080p 有声完整版 ↗</b></a> ｜
-      <a href="https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/download/v2.0/nrf52840_daplink_v2_launch_40s.mp4"><b>直接下载 MP4（26 MB）</b></a>
+      ▲ 点击上方画面直达 B站观看 1080p 有声完整版 ·
+      <a href="https://www.bilibili.com/video/BV1UZkvzBE6B/"><b>📺 Bilibili 观看完整宣传片（BV1UZkvzBE6B）↗</b></a> ｜
+      <a href="https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/"><b>🚀 在线拖动 3D 交互爆炸图 ↗</b></a> ｜
+      <a href="https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/download/v2.0/nrf52840_daplink_v2_launch_40s.mp4"><b>下载原画 MP4（26 MB）</b></a>
     </sub>
   </p>
 </div>
@@ -154,7 +154,8 @@ flash.bat 你的固件.uf2
 
 - **在线官网**：[https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/](https://zmjjcjb.github.io/nrf52840-wireless-dap-plus/web/)
 - **本地离线版**：[`web/index.html`](web/index.html)（内置 1:1 Blender GLB 爆炸动画、40s 宣传片播放器、射频与引脚可视化交互）
-- **40s 1080p 宣传片**：[`renders/nrf52840_daplink_v2_launch_40s.mp4`](renders/nrf52840_daplink_v2_launch_40s.mp4)（亦挂载于 [Release v2.0](https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/tag/v2.0)）
+- **B站高清视频**：[https://www.bilibili.com/video/BV1UZkvzBE6B/](https://www.bilibili.com/video/BV1UZkvzBE6B/)（1080p 有声 40s 新品发布宣传片）
+- **40s 原画视频文件**：[`renders/nrf52840_daplink_v2_launch_40s.mp4`](renders/nrf52840_daplink_v2_launch_40s.mp4)（亦挂载于 [Release v2.0](https://github.com/zmjjcjb/nrf52840-wireless-dap-plus/releases/tag/v2.0)）
 - **Cycles 渲染与可视化卡片**：[`renders/`](renders/)
 
 ---
