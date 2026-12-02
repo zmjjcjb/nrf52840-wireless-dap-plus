@@ -1,8 +1,10 @@
 # nRF52840 无线 DAPLink Plus（Plan A v2.0 完整工程）
 
-在 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap) v7.1.1 基础上做的全套落地增强。
+基于开源项目 **[UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)**（v7.1.1）做的全套落地增强。
 
 **上游固件、协议、上位机全部保持不变**，本仓库提供：**无硬件串口刷写工具 + Plan A v2.0 零 DRC 载板（含已铺铜嘉立创专业版工程）+ 水密 3D 打印外壳 + Blender 渲染图 + 3D 交互爆炸图网页**。
+
+> 参考开源上游仓库：[https://github.com/UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)（Apache 2.0 协议）
 
 ---
 
@@ -59,6 +61,12 @@
 | 下排左 3 (`Pin 7`) | `3V3` | `VCC` |
 | 下排左 4 (`Pin 8`) | `GND` | `GND` |
 
+#### 上游参考接线原理图（`LEFT_HS` 默认引脚分配，源自 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)）
+
+![上游 LEFT_HS 硬件引脚接线参考图](hardware/references/upstream_left_hs_wiring.jpg)
+
+> **⚠️ 焊接 2×12 排针对齐提醒**：上图最顶部靠近 USB-C 两侧的 `B-` / `B+` 为锂电池焊盘，**载板 `J1` 2×12 排针对应其下方的标准 12 针（左列 `006 ~ 106`、右列 `RAW ~ 009`）**，焊接时切勿错位插到 `B-` / `B+` 上；旧版 `RIGHT_LP` 引脚图备份于 [`hardware/references/upstream_pinout.png`](hardware/references/upstream_pinout.png)。
+
 > 路线对比文档：[`hardware/path-a-carrier.md`](hardware/path-a-carrier.md)（A 方案）｜ [`hardware/antenna-design.md`](hardware/antenna-design.md)（2.4 GHz 射频说明）｜ [`hardware/path-b-mainboard.md`](hardware/path-b-mainboard.md)（B 方案参考，详见下方注意事项）。
 
 ### 2. `enclosure/` — 水密 3D 打印外壳 v2.0（免支撑）
@@ -81,6 +89,12 @@ flash.bat 你的固件.uf2
 
 原理：1200 bps 触摸让应用跳进 Bootloader → Nordic HCI-over-SLIP 串口 DFU → 写入应用区 `0x26000`。纯 `pyserial` 实现，详见 [`dfu-serial/README.md`](dfu-serial/README.md)。
 
+#### 上游配套上位机演示（`WirelessDAP_Tool.exe`，源自 [UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)）
+
+刷入上游固件后，可直接使用上游免安装控制台查看实时 **RSSI 信号强度**、空口往返延迟（Air RTT）、信道扫频、配置 `PIN_MODE=LEFT_HS` / `RF_PHY` / 发射功率以及一键进 Bootloader（非常适合用来对比 Plan A 改天线前后的 RSSI 提升）：
+
+![Wireless DAPLink v2 上位机配置与遥测控制台](hardware/references/upstream_tool_gui.jpg)
+
 ### 4. `web/` & `renders/` — 3D 交互爆炸图网页与 Cycles 渲染图
 
 - [`web/index.html`](web/index.html)：纯本地离线可打开的 Three.js 3D 产品展示页（内置 1:1 真实 CAD 爆炸动画与部件讲解）
@@ -98,7 +112,8 @@ flash.bat 你的固件.uf2
 
 ---
 
-## 刷写前准备与许可
+## 刷写前准备、参考开源与许可
 
-- `dfu-serial/` 需要上游 `.uf2` 应用固件（从上游 release 下载后放入 `firmware/` 或直接传路径给 `flash.bat`）。
-- 许可：MIT，见 [LICENSE](LICENSE)。上游项目同样为 MIT，原始版权归其作者所有；CMSIS-DAP 协议层版权归 ARM。
+- **参考开源项目**：[https://github.com/UnicornLZY/nrf52840-wireless-dap](https://github.com/UnicornLZY/nrf52840-wireless-dap)（固件、上位机工具 `WirelessDAP_Tool.exe`、无线协议与 `LEFT_HS` 引脚接线图均源自该上游项目，遵循 Apache 2.0 协议）。
+- `dfu-serial/` 需要上游 `.uf2` 应用固件（从上游仓库 `firmware/` 或 Release 下载后放入本仓库 `firmware/` 目录，或直接传路径给 `flash.bat`）。
+- 本增强包许可：MIT，见 [LICENSE](LICENSE)；CMSIS-DAP 协议层版权归 ARM 所有。
